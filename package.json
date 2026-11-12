@@ -1,0 +1,21 @@
+{
+  "name": "@vzhyhunou/vzh-plugin-datasource",
+  "version": "0.0.1",
+  "dependencies": {
+    "@nestjs/common": "^11.1.6"
+  },
+  "devDependencies": {
+    "@babel/cli": "^7.24.0",
+    "@babel/core": "^7.24.0",
+    "@babel/plugin-proposal-decorators": "^7.24.0",
+    "@babel/plugin-transform-modules-commonjs": "^7.24.0",
+    "@nestjs/core": "^11.2.9",
+    "@nestjs/testing": "^11.2.9",
+    "jest": "^30.5.2"
+  },
+  "scripts": {
+    "build": "babel src -d dist",
+    "test": "jest",
+    "test:e2e": "jest --config ./test/jest-e2e.json"
+  }
+}
