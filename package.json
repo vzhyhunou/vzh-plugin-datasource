@@ -1,6 +1,7 @@
 {
   "name": "@vzhyhunou/vzh-plugin-datasource",
   "version": "0.0.1",
+  "main": "dist/index.js",
   "dependencies": {
     "@nestjs/common": "^11.1.6"
   },
@@ -16,6 +17,7 @@
   "scripts": {
     "build": "babel src -d dist",
     "test": "jest",
-    "test:e2e": "jest --config ./test/jest-e2e.json"
+    "test:e2e": "jest --config ./test/jest-e2e.json",
+    "prepare": "npm run build"
   }
 }
