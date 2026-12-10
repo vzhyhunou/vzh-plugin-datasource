@@ -3,7 +3,10 @@
   "version": "0.0.1",
   "main": "dist/index.js",
   "dependencies": {
-    "@nestjs/common": "^11.1.6"
+    "@nestjs/common": "^11.1.6",
+    "@nestjs/config": "^12.1.1",
+    "@nestjs/typeorm": "^11.0.0",
+    "typeorm": "^0.3.31"
   },
   "devDependencies": {
     "@babel/cli": "^7.24.0",
@@ -12,7 +15,8 @@
     "@babel/plugin-transform-modules-commonjs": "^7.24.0",
     "@nestjs/core": "^11.2.9",
     "@nestjs/testing": "^11.2.9",
-    "jest": "^30.5.2"
+    "jest": "^30.5.2",
+    "sql.js": "^1.17.0"
   },
   "scripts": {
     "build": "babel src -d dist",

@@ -1,5 +1,14 @@
 {
   "moduleFileExtensions": ["js", "json"],
   "rootDir": "src",
-  "testRegex": "\\.spec\\.js$"
+  "testRegex": "\\.spec\\.js$",
+  "transform": {
+    "^.+\\.js$": [
+      "babel-jest",
+      { "rootMode": "upward" }
+    ]
+  },
+  "transformIgnorePatterns": [
+    "/node_modules/(?!@nestjs/config)"
+  ]
 }
