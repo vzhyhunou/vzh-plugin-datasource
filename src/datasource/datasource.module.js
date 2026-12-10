@@ -1,13 +1,23 @@
 import { Module } from '@nestjs/common';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { getDatasourceConfig } from './datasource.config';
+import { DataSourceService } from './datasource.service';
 
 @Module({
+  imports: [
+    TypeOrmModule.forRootAsync({
+      inject: [ConfigService],
+      imports: [ConfigModule],
+      useFactory: (configService) => getDatasourceConfig(configService),
+    }),
+  ],
   providers: [
     {
-      provide: 'DATASOURCE_PING',
-      useValue: {
-        ping: () => ({ status: 'ok' }),
-      },
+      provide: 'DATASOURCE_SERVICE',
+      useClass: DataSourceService,
     },
   ],
+  exports: ['DATASOURCE_SERVICE']
 })
 export default class DatasourceModule {}
