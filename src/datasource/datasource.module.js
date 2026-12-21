@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { getDatasourceConfig } from './datasource.config';
+import { getConfig } from './datasource.config';
 import { DataSourceService } from './datasource.service';
 
 @Module({
@@ -9,7 +9,7 @@ import { DataSourceService } from './datasource.service';
     TypeOrmModule.forRootAsync({
       inject: [ConfigService],
       imports: [ConfigModule],
-      useFactory: (configService) => getDatasourceConfig(configService),
+      useFactory: (configService) => getConfig(configService),
     }),
   ],
   providers: [
