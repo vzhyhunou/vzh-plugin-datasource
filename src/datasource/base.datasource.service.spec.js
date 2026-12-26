@@ -1,5 +1,5 @@
 import { EntitySchema } from 'typeorm';
-import { BaseSourceService } from './basesource.service';
+import { BaseDataSourceService } from './base.datasource.service';
 
 const userSchema = {
   name: 'user',
@@ -24,12 +24,12 @@ function createDataSource(entities = []) {
   };
 }
 
-describe('BaseSourceService', () => {
+describe('BaseDataSourceService', () => {
   describe('save', () => {
     it('adds entity schemas and synchronizes the data source', async () => {
       const entity = new EntitySchema(pageSchema);
       const dataSource = createDataSource([entity]);
-      const service = new BaseSourceService(dataSource);
+      const service = new BaseDataSourceService(dataSource);
 
       await service.save([userSchema]);
 
@@ -47,7 +47,7 @@ describe('BaseSourceService', () => {
     it('keeps existing entity schemas', async () => {
       const entity = new EntitySchema(pageSchema);
       const dataSource = createDataSource([entity]);
-      const service = new BaseSourceService(dataSource);
+      const service = new BaseDataSourceService(dataSource);
 
       await service.save([userSchema, userSchema]);
 
@@ -61,7 +61,7 @@ describe('BaseSourceService', () => {
       const user = new EntitySchema(userSchema);
       const page = new EntitySchema(pageSchema);
       const dataSource = createDataSource([user, page]);
-      const service = new BaseSourceService(dataSource);
+      const service = new BaseDataSourceService(dataSource);
 
       await service.remove([{ name: 'user' }]);
 
@@ -73,7 +73,7 @@ describe('BaseSourceService', () => {
     it('keeps entity schemas that are not listed for removal', async () => {
       const user = new EntitySchema(userSchema);
       const dataSource = createDataSource([user]);
-      const service = new BaseSourceService(dataSource);
+      const service = new BaseDataSourceService(dataSource);
 
       await service.remove([{ name: 'page' }]);
 
@@ -85,7 +85,7 @@ describe('BaseSourceService', () => {
     it('returns repository for a registered entity schema', () => {
       const user = new EntitySchema(userSchema);
       const dataSource = createDataSource([user]);
-      const service = new BaseSourceService(dataSource);
+      const service = new BaseDataSourceService(dataSource);
 
       expect(service.getRepository('user')).toEqual({ entity: user });
       expect(dataSource.getRepository).toHaveBeenCalledWith(user);
@@ -93,7 +93,7 @@ describe('BaseSourceService', () => {
 
     it('returns undefined for an unknown resource', () => {
       const dataSource = createDataSource([new EntitySchema(userSchema)]);
-      const service = new BaseSourceService(dataSource);
+      const service = new BaseDataSourceService(dataSource);
 
       expect(service.getRepository('page')).toBeUndefined();
       expect(dataSource.getRepository).not.toHaveBeenCalled();

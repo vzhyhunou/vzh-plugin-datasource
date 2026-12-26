@@ -1,5 +1,5 @@
 import { EntitySchema } from 'typeorm';
-import { BaseSourceService } from './basesource.service';
+import { BaseDataSourceService } from './base.datasource.service';
 import { DataSourceService } from './datasource.service';
 
 const userSchema = {
@@ -19,10 +19,10 @@ function createDataSource() {
 }
 
 describe('DataSourceService', () => {
-  it('extends BaseSourceService', () => {
+  it('extends BaseDataSourceService', () => {
     const service = new DataSourceService(createDataSource());
 
-    expect(service).toBeInstanceOf(BaseSourceService);
+    expect(service).toBeInstanceOf(BaseDataSourceService);
   });
 
   it('uses the injected data source for schema operations', async () => {
