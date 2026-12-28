@@ -1,6 +1,6 @@
 import { EntitySchema } from 'typeorm';
 
-export class BaseSourceService {
+export class BaseDataSourceService {
   constructor(dataSource) {
     this.dataSource = dataSource;
   }
