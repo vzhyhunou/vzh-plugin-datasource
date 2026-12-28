@@ -1,7 +1,7 @@
 const PLUGIN_NAME = '@vzhyhunou/vzh-plugin-datasource';
 const PLUGIN_SPECIFIER = PLUGIN_NAME.replace(/^@/, '');
 
-export function isPluginSpecifier(specifier) {
+function isPluginSpecifier(specifier) {
   return (
     specifier === PLUGIN_NAME ||
     specifier === PLUGIN_SPECIFIER ||

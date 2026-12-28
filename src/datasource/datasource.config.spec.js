@@ -1,7 +1,4 @@
-import {
-  getConfig,
-  isPluginSpecifier,
-} from './datasource.config';
+import { getConfig } from './datasource.config';
 
 function createConfigService(values) {
   return {
@@ -10,30 +7,6 @@ function createConfigService(values) {
     ),
   };
 }
-
-describe('isPluginSpecifier', () => {
-  it('matches package name and repository specifier', () => {
-    expect(
-      isPluginSpecifier('@vzhyhunou/vzh-plugin-datasource')
-    ).toBe(true);
-    expect(isPluginSpecifier('vzhyhunou/vzh-plugin-datasource')).toBe(
-      true
-    );
-  });
-
-  it('matches specifiers with a git ref', () => {
-    expect(
-      isPluginSpecifier('vzhyhunou/vzh-plugin-datasource#v1.0.0')
-    ).toBe(true);
-    expect(
-      isPluginSpecifier('@vzhyhunou/vzh-plugin-datasource#dev')
-    ).toBe(true);
-  });
-
-  it('does not match other plugins', () => {
-    expect(isPluginSpecifier('test-owner/test-plugin')).toBe(false);
-  });
-});
 
 describe('getConfig', () => {
   const config = { type: 'sqljs', autoSave: false };
@@ -49,6 +22,14 @@ describe('getConfig', () => {
   it('reads config from plugin map by package name', () => {
     const configService = createConfigService({
       plugins: { '@vzhyhunou/vzh-plugin-datasource': config },
+    });
+
+    expect(getConfig(configService)).toBe(config);
+  });
+
+  it('reads config from plugin map by specifier with a git ref', () => {
+    const configService = createConfigService({
+      plugins: { 'vzhyhunou/vzh-plugin-datasource#v1.0.0': config },
     });
 
     expect(getConfig(configService)).toBe(config);
